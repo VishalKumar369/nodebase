@@ -1,11 +1,15 @@
-import { Button } from "@/components/ui/button";
+import { requireAuth } from "@/lib/auth-utils";
 import { caller } from "@/trpc/server";
 
-const Page = async() => {
-  const users = await caller.getUsers();
+const Page = async () => {
+  await requireAuth();
+  const data = await caller.getUsers()
 
-  return <div className=" ">
-    <Button variant="outline">{JSON.stringify(users)}</Button>
-  </div>;
+  return (
+    <div className="min-h-screen min-w-screen flex items-center justify-center">
+      protected server compoenent
+      {JSON.stringify(data)}
+    </div>
+  );
 }
 export default Page;
