@@ -36,9 +36,9 @@ const registerSchema = z.object({
   password: z.string().min(1, "Password is required"),
   confirmPassword: z.string()
 }).refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords don't match",
-    path: ["confirmPassword"]
-  })
+  message: "Passwords don't match",
+  path: ["confirmPassword"]
+})
 
 type RegisterFormValues = z.infer<typeof registerSchema>
 
@@ -50,23 +50,23 @@ export function RegisterForm() {
     defaultValues: {
       email: "",
       password: "",
-      confirmPassword:""
+      confirmPassword: ""
     },
   });
 
   const onSubmit = async (values: RegisterFormValues) => {
     await authClient.signUp.email(
       {
-        name:values.email,
-        email:values.email,
-        password:values.password,
-        callbackURL:'/',
+        name: values.email,
+        email: values.email,
+        password: values.password,
+        callbackURL: '/',
       },
       {
-        onSuccess:()=>{
+        onSuccess: () => {
           router.push("/");
         },
-        onError:(ctx) =>{
+        onError: (ctx) => {
           toast.error(ctx.error.message);
         }
       }
@@ -95,6 +95,7 @@ export function RegisterForm() {
                     type="button"
                     disabled={isPending}
                   >
+                    <Image src="/logos/github.svg" width={20} height={20} alt="GitHub" />
                     Continue with GitHub
                   </Button>
                   <Button
@@ -103,6 +104,7 @@ export function RegisterForm() {
                     type="button"
                     disabled={isPending}
                   >
+                    <Image src="/logos/google.svg" width={20} height={20} alt="Google" />
                     Continue with Google
                   </Button>
                 </div>
@@ -121,7 +123,7 @@ export function RegisterForm() {
                           >
                           </Input>
                         </FormControl>
-                        <FormMessage/>
+                        <FormMessage />
                       </FormItem>
                     )}
                   />
@@ -139,7 +141,7 @@ export function RegisterForm() {
                           >
                           </Input>
                         </FormControl>
-                        <FormMessage/>
+                        <FormMessage />
                       </FormItem>
                     )}
                   />
@@ -157,7 +159,7 @@ export function RegisterForm() {
                           >
                           </Input>
                         </FormControl>
-                        <FormMessage/>
+                        <FormMessage />
                       </FormItem>
                     )}
                   />
